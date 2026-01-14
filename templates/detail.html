@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>{{.Name}} Details</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+
+    .card {
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>{{.Name}}</h2>
+    <img src="http://localhost:3000/api/images/{{.Image}}" alt="{{.Name}}" />
+    <p><strong>Year:</strong> {{.Year}}</p>
+    <p>
+      <strong>Manufacturer:</strong> {{.Manufacturer.Name}}
+      ({{.Manufacturer.Country}}, Founded {{.Manufacturer.FoundingYear}})
+    </p>
+    <p><strong>Category:</strong> {{.Category.Name}}</p>
+    <h3>Specifications:</h3>
+    <p>Engine: {{.Specifications.Engine}}</p>
+    <p>Horsepower: {{.Specifications.Horsepower}}</p>
+    <p>Transmission: {{.Specifications.Transmission}}</p>
+    <p>Drivetrain: {{.Specifications.Drivetrain}}</p>
+    <br />
+    <a href="/">← Back to List</a>
+  </div>
+</body>
+
+</html>
