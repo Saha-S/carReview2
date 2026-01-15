@@ -1,51 +1,146 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
-  <title>{{.Name}} Details</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      padding: 20px;
-      background-color: #f9f9f9;
-    }
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{.Name}} - Car Review</title>
 
-    .card {
-      max-width: 600px;
-      margin: auto;
-      padding: 20px;
-      background: white;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-    }
-
-    .card img {
-      width: 100%;
-      height: auto;
-      border-radius: 4px;
-    }
-  </style>
+  <!-- Same theme as index -->
+  <link rel="stylesheet" href="/static/css/style.css">
 </head>
 
 <body>
-  <div class="card">
-    <h2>{{.Name}}</h2>
-    <img src="http://localhost:3000/api/images/{{.Image}}" alt="{{.Name}}" />
-    <p><strong>Year:</strong> {{.Year}}</p>
-    <p>
-      <strong>Manufacturer:</strong> {{.Manufacturer.Name}}
-      ({{.Manufacturer.Country}}, Founded {{.Manufacturer.FoundingYear}})
-    </p>
-    <p><strong>Category:</strong> {{.Category.Name}}</p>
-    <h3>Specifications:</h3>
-    <p>Engine: {{.Specifications.Engine}}</p>
-    <p>Horsepower: {{.Specifications.Horsepower}}</p>
-    <p>Transmission: {{.Specifications.Transmission}}</p>
-    <p>Drivetrain: {{.Specifications.Drivetrain}}</p>
-    <br />
-    <a href="/">← Back to List</a>
-  </div>
+  <header class="header">
+    <h1>Car Review</h1>
+  </header>
+
+  <main class="page">
+    <div style="margin: 6px 0 16px 0;">
+      <a class="link-btn" href="/" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);">
+        ← Back to list
+      </a>
+    </div>
+
+    <section class="detail-grid">
+      <!-- Left: image -->
+      <article class="card detail-card">
+        <img class="thumb detail-thumb" src="http://localhost:3000/api/images/{{.Image}}" alt="{{.Name}}" />
+      </article>
+
+      <!-- Right: info -->
+      <article class="card detail-card">
+        <div class="card-body">
+          <h2 class="detail-title">{{.Name}}</h2>
+
+          <p class="meta"><strong>Year:</strong> {{.Year}}</p>
+          <p class="meta">
+            <strong>Manufacturer:</strong> {{.Manufacturer.Name}}
+            ({{.Manufacturer.Country}}, Founded {{.Manufacturer.FoundingYear}})
+          </p>
+          <p class="meta"><strong>Category:</strong> {{.Category.Name}}</p>
+
+          <div class="specs">
+            <h3 class="specs-title">Specifications</h3>
+
+            <div class="spec-row">
+              <span class="spec-key">Engine</span>
+              <span class="spec-val">{{.Specifications.Engine}}</span>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-key">Horsepower</span>
+              <span class="spec-val">{{.Specifications.Horsepower}}</span>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-key">Transmission</span>
+              <span class="spec-val">{{.Specifications.Transmission}}</span>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-key">Drivetrain</span>
+              <span class="spec-val">{{.Specifications.Drivetrain}}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Minimal page-specific CSS that builds on your theme -->
+  <style>
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .detail-card {
+      overflow: hidden;
+    }
+
+    .detail-thumb {
+      height: 420px;
+    }
+
+    .detail-title {
+      margin: 0 0 10px 0;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+    }
+
+    .specs {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .specs-title {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.15px;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      color: rgba(167,176,192,0.95);
+      font-weight: 800;
+    }
+
+    .spec-val {
+      color: rgba(229,231,235,0.92);
+      font-weight: 650;
+    }
+
+    @media (max-width: 900px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-thumb {
+        height: 260px;
+      }
+
+      .spec-row {
+        grid-template-columns: 110px 1fr;
+      }
+    }
+  </style>
 </body>
 
 </html>

@@ -61,13 +61,11 @@ type Event struct {
 	Data string
 }
 
-var eventChan = make(chan Event, 100) // buffered channel for async event processing
+var eventChan = make(chan Event, 100)
 
-// Launch a background goroutine that handles events
 func startEventSystem() {
 	go func() {
 		for event := range eventChan {
-			// Process each event in the background (e.g., log it, send a message, etc.)
 			log.Println("[Event]", event.Name, "=>", event.Data)
 		}
 	}()
@@ -99,9 +97,10 @@ func render500(w http.ResponseWriter) {
 func handler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		w.WriteHeader(http.StatusMethodNotAllowed)
-		fmt.Fprintf(w, "Method not allowed")
+		fmt.Fprint(w, "Method not allowed")
 		return
 	}
+
 	var models []CarModel
 	var manufacturers []Manufacturer
 	var categories []Category
@@ -110,33 +109,22 @@ func handler(w http.ResponseWriter, r *http.Request) {
 	err2 := fetchJSON(apiBase+"/manufacturers", &manufacturers)
 	err3 := fetchJSON(apiBase+"/categories", &categories)
 
-	// Handle any API errors
 	if err1 != nil || err2 != nil || err3 != nil {
-		log.Println("Error loading homepage data:")
-		if err1 != nil {
-			log.Println("Failed to load models:", err1)
-		}
-		if err2 != nil {
-			log.Println("Failed to load manufacturers:", err2)
-		}
-		if err3 != nil {
-			log.Println("Failed to load categories:", err3)
-		}
+		log.Println("Error loading homepage data")
 		render500(w)
 		return
 	}
 
-	// Build lookup maps
 	manuMap := make(map[int]Manufacturer)
 	for _, m := range manufacturers {
 		manuMap[m.ID] = m
 	}
+
 	catMap := make(map[int]Category)
 	for _, c := range categories {
 		catMap[c.ID] = c
 	}
 
-	// Apply filters
 	filterManu := r.URL.Query().Get("manufacturer")
 	filterCat := r.URL.Query().Get("category")
 
@@ -155,7 +143,6 @@ func handler(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 
-	// Prepare page data and render
 	data := PageData{
 		Models:        modelViews,
 		Manufacturers: manufacturers,
@@ -169,9 +156,10 @@ func handler(w http.ResponseWriter, r *http.Request) {
 func detailHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		w.WriteHeader(http.StatusMethodNotAllowed)
-		fmt.Fprintf(w, "Method not allowed")
+		fmt.Fprint(w, "Method not allowed")
 		return
 	}
+
 	id := r.URL.Query().Get("id")
 	if id == "" {
 		http.Error(w, "Missing id", http.StatusBadRequest)
@@ -179,9 +167,7 @@ func detailHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var model CarModel
-	err := fetchJSON(apiBase + "/models/" + id, &model)
-	if err != nil {
-		log.Println("Failed to fetch model:", err)
+	if err := fetchJSON(apiBase+"/models/"+id, &model); err != nil {
 		render500(w)
 		return
 	}
@@ -189,22 +175,9 @@ func detailHandler(w http.ResponseWriter, r *http.Request) {
 	var manufacturers []Manufacturer
 	var categories []Category
 
-	err1 := fetchJSON(apiBase+"/manufacturers", &manufacturers)
-	err2 := fetchJSON(apiBase+"/categories", &categories)
+	fetchJSON(apiBase+"/manufacturers", &manufacturers)
+	fetchJSON(apiBase+"/categories", &categories)
 
-	if err1 != nil || err2 != nil {
-		log.Println("Error loading detail page data:")
-		if err1 != nil {
-			log.Println("Failed to load manufacturers:", err1)
-		}
-		if err2 != nil {
-			log.Println("Failed to load categories:", err2)
-		}
-		render500(w)
-		return
-	}
-
-	// Find matching manufacturer and category
 	var manu Manufacturer
 	for _, m := range manufacturers {
 		if m.ID == model.ManufacturerID {
@@ -221,7 +194,6 @@ func detailHandler(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	// Send async event
 	eventChan <- Event{
 		Name: "ModelViewed",
 		Data: fmt.Sprintf("Model ID: %s (%s, %d)", id, model.Name, model.Year),
@@ -240,8 +212,15 @@ func detailHandler(w http.ResponseWriter, r *http.Request) {
 // -------------------- Main -----------------------
 
 func main() {
-	log.SetFlags(0)           // disable timestamps
-	startEventSystem()        // start background event processor
+	log.SetFlags(0)
+	startEventSystem()
+
+	// ✅ THIS IS THE IMPORTANT LINE (STATIC FILES)
+	http.Handle("/static/",
+		http.StripPrefix("/static/",
+			http.FileServer(http.Dir("static")),
+		),
+	)
 
 	http.HandleFunc("/", handler)
 	http.HandleFunc("/detail", detailHandler)

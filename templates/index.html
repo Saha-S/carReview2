@@ -3,106 +3,98 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Car Review</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      margin: 0;
-      padding: 20px;
-      background-color: #f0f0f0;
-    }
 
-    .filters {
-      margin-bottom: 20px;
-    }
+  <!-- Kood/Sisu theme CSS -->
+  <link rel="stylesheet" href="/static/css/style.css">
 
-    select,
-    button {
-      padding: 5px;
-      margin-right: 10px;
-    }
-
-    .card-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      width: 220px;
-      padding: 10px;
-    }
-
-    .card img {
-      width: 100%;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 4px;
-    }
-
-    .card h3 {
-      margin: 10px 0 5px 0;
-    }
-
-    .card p {
-      font-size: 14px;
-      margin: 2px 0;
-    }
-
-    .card a button {
-      margin-top: 8px;
-      padding: 5px 10px;
-    }
-
-    .error {
-      color: red;
-    }
-  </style>
+  <!-- Frontend JS (client-side filter/search/sort) -->
+  <script defer src="/static/js/app.js"></script>
 </head>
 
 <body>
-  <h1>Car Review</h1>
-  {{if .Error}}
-  <p class="error">{{.Error}}</p>
-  {{end}}
+  <header class="header">
+    <h1>Car Review</h1>
+  </header>
 
-  <form method="GET" class="filters">
-    <label>Manufacturer:</label>
-    <select name="manufacturer">
-      <option value="">All</option>
-      {{range .Manufacturers}}
-      <option value="{{.ID}}">{{.Name}}</option>
-      {{end}}
-    </select>
-
-    <label>Category:</label>
-    <select name="category">
-      <option value="">All</option>
-      {{range .Categories}}
-      <option value="{{.ID}}">{{.Name}}</option>
-      {{end}}
-    </select>
-
-    <button type="submit">Filter</button>
-  </form>
-
-  <div class="card-container">
-    {{range .Models}}
-    <div class="card">
-      <img src="http://localhost:3000/api/images/{{.Image}}" alt="{{.Name}}" />
-      <h3>{{.Name}}</h3>
-      <p><strong>Year:</strong> {{.Year}}</p>
-      <p><strong>Manufacturer:</strong> {{.Manufacturer.Name}}</p>
-      <p><strong>Category:</strong> {{.Category.Name}}</p>
-      <a href="/detail?id={{.ID}}">
-        <button>View Detail</button>
-      </a>
-    </div>
+  <main class="page">
+    {{if .Error}}
+      <p class="error">{{.Error}}</p>
     {{end}}
-  </div>
+
+    <!-- IDs are required for JS -->
+    <form id="filter-form" method="GET" class="filters" action="/">
+      <div class="field">
+        <label for="manufacturer">Manufacturer</label>
+        <select id="manufacturer" name="manufacturer">
+          <option value="">All</option>
+          {{range .Manufacturers}}
+            <option value="{{.ID}}">{{.Name}}</option>
+          {{end}}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="">All</option>
+          {{range .Categories}}
+            <option value="{{.ID}}">{{.Name}}</option>
+          {{end}}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="search">Search</label>
+        <input id="search" name="q" placeholder="Search by name or year" />
+      </div>
+
+      <div class="field">
+        <label for="sort">Sort</label>
+        <select id="sort" name="sort">
+          <option value="">Default</option>
+          <option value="year-desc">Year (new → old)</option>
+          <option value="year-asc">Year (old → new)</option>
+          <option value="name-asc">Name (A → Z)</option>
+          <option value="name-desc">Name (Z → A)</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button class="primary" type="submit">Apply</button>
+        <button id="reset" type="button">Reset</button>
+      </div>
+    </form>
+
+    <!-- Container ID required for JS sorting -->
+    <section id="cards" class="grid">
+      {{range .Models}}
+        <article
+          class="card"
+          data-card
+          data-name="{{.Name}}"
+          data-year="{{.Year}}"
+          data-manufacturer-id="{{.Manufacturer.ID}}"
+          data-category-id="{{.Category.ID}}"
+        >
+          <img class="thumb" src="http://localhost:3000/api/images/{{.Image}}" alt="{{.Name}}" />
+
+          <div class="card-body">
+            <h3 class="card-title">{{.Name}}</h3>
+
+            <p class="meta"><strong>Year:</strong> {{.Year}}</p>
+            <p class="meta"><strong>Manufacturer:</strong> {{.Manufacturer.Name}}</p>
+            <p class="meta"><strong>Category:</strong> {{.Category.Name}}</p>
+          </div>
+
+          <div class="card-footer">
+            <a class="link-btn" href="/detail?id={{.ID}}">View Detail</a>
+          </div>
+        </article>
+      {{end}}
+    </section>
+  </main>
 </body>
 
 </html>
