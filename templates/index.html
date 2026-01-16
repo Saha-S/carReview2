@@ -20,7 +20,7 @@
 
   <main class="page">
     {{if .Error}}
-      <p class="error">{{.Error}}</p>
+    <p class="error">{{.Error}}</p>
     {{end}}
 
     <!-- IDs are required for JS -->
@@ -30,7 +30,7 @@
         <select id="manufacturer" name="manufacturer">
           <option value="">All</option>
           {{range .Manufacturers}}
-            <option value="{{.ID}}">{{.Name}}</option>
+          <option value="{{.ID}}">{{.Name}}</option>
           {{end}}
         </select>
       </div>
@@ -40,7 +40,7 @@
         <select id="category" name="category">
           <option value="">All</option>
           {{range .Categories}}
-            <option value="{{.ID}}">{{.Name}}</option>
+          <option value="{{.ID}}">{{.Name}}</option>
           {{end}}
         </select>
       </div>
@@ -68,16 +68,18 @@
     </form>
 
     <!-- Container ID required for JS sorting -->
-    <section id="cards" class="grid">
-      {{range .Models}}
-        <article
-          class="card"
-          data-card
-          data-name="{{.Name}}"
-          data-year="{{.Year}}"
-          data-manufacturer-id="{{.Manufacturer.ID}}"
-          data-category-id="{{.Category.ID}}"
-        >
+    <form method="GET" action="/compare">
+      <section id="cards" class="grid">
+        {{range .Models}}
+        <article class="card" data-card data-name="{{.Name}}" data-year="{{.Year}}"
+          data-manufacturer-id="{{.Manufacturer.ID}}" data-category-id="{{.Category.ID}}">
+
+          <!-- Compare checkbox -->
+          <label class="compare-check">
+            <input type="checkbox" name="ids" value="{{.ID}}" />
+            Select
+          </label>
+
           <img class="thumb" src="http://localhost:3000/api/images/{{.Image}}" alt="{{.Name}}" />
 
           <div class="card-body">
@@ -92,8 +94,15 @@
             <a class="link-btn" href="/detail?id={{.ID}}">View Detail</a>
           </div>
         </article>
-      {{end}}
-    </section>
+        {{end}}
+      </section>
+
+      <div class="compare-bar">
+        <button class="primary" type="submit">Compare</button>
+        <span>(Select at least two cars to compare)</span>
+      </div>
+
+    </form>
   </main>
 </body>
 

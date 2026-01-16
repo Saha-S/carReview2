@@ -175,8 +175,14 @@ func detailHandler(w http.ResponseWriter, r *http.Request) {
 	var manufacturers []Manufacturer
 	var categories []Category
 
-	fetchJSON(apiBase+"/manufacturers", &manufacturers)
-	fetchJSON(apiBase+"/categories", &categories)
+	err1 := fetchJSON(apiBase+"/manufacturers", &manufacturers)
+	err2 := fetchJSON(apiBase+"/categories", &categories)
+
+	if err1 != nil || err2 != nil {
+		log.Println("Error loading detail page data:")
+		render500(w)
+		return
+	}
 
 	var manu Manufacturer
 	for _, m := range manufacturers {
@@ -209,6 +215,61 @@ func detailHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, view)
 }
 
+func compareHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	ids := r.URL.Query()["ids"]
+
+	if len(ids) < 2 {
+		http.Error(w, "Please select at least two models", http.StatusBadRequest)
+		return
+	}
+
+	var manufacturers []Manufacturer
+	var categories []Category
+
+	if err := fetchJSON(apiBase+"/manufacturers", &manufacturers); err != nil {
+		render500(w)
+		return
+	}
+	if err := fetchJSON(apiBase+"/categories", &categories); err != nil {
+		render500(w)
+		return
+	}
+
+	manuMap := make(map[int]Manufacturer)
+	for _, m := range manufacturers {
+		manuMap[m.ID] = m
+	}
+
+	catMap := make(map[int]Category)
+	for _, c := range categories {
+		catMap[c.ID] = c
+	}
+
+	var views []CarModelView
+
+	for _, id := range ids {
+		var model CarModel
+		if err := fetchJSON(apiBase+"/models/"+id, &model); err != nil {
+			render500(w)
+			return
+		}
+
+		views = append(views, CarModelView{
+			CarModel:     model,
+			Manufacturer: manuMap[model.ManufacturerID],
+			Category:     catMap[model.CategoryID],
+		})
+	}
+
+	tmpl := template.Must(template.ParseFiles("templates/compare.html"))
+	tmpl.Execute(w, views)
+}
+
 // -------------------- Main -----------------------
 
 func main() {
@@ -224,6 +285,7 @@ func main() {
 
 	http.HandleFunc("/", handler)
 	http.HandleFunc("/detail", detailHandler)
+	http.HandleFunc("/compare", compareHandler)
 
 	log.Println("Server running at http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Compare Cars</title>
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Car Comparison</h1>
+
+  <table>
+    <tr>
+      <th>Field</th>
+      {{range .}}
+      <th>{{.Name}}</th>
+      {{end}}
+    </tr>
+
+    <tr>
+      <td>Image</td>
+      {{range .}}
+      <td>
+        <img src="http://localhost:3000/api/images/{{.Image}}" width="150" />
+      </td>
+      {{end}}
+    </tr>
+
+    <tr>
+      <td>Year</td>
+      {{range .}}<td>{{.Year}}</td>{{end}}
+    </tr>
+
+    <tr>
+      <td>Manufacturer</td>
+      {{range .}}<td>{{.Manufacturer.Name}}</td>{{end}}
+    </tr>
+
+    <tr>
+      <td>Category</td>
+      {{range .}}<td>{{.Category.Name}}</td>{{end}}
+    </tr>
+
+    <tr>
+      <td>Engine</td>
+      {{range .}}<td>{{.Specifications.Engine}}</td>{{end}}
+    </tr>
+
+    <tr>
+      <td>Horsepower</td>
+      {{range .}}<td>{{.Specifications.Horsepower}}</td>{{end}}
+    </tr>
+
+    <tr>
+      <td>Transmission</td>
+      {{range .}}<td>{{.Specifications.Transmission}}</td>{{end}}
+    </tr>
+
+    <tr>
+      <td>Drivetrain</td>
+      {{range .}}<td>{{.Specifications.Drivetrain}}</td>{{end}}
+    </tr>
+  </table>
+
+  <br />
+  <a href="/">← Back to list</a>
+
+</body>
+
+</html>
