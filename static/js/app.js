@@ -121,3 +121,22 @@
   // Initial apply (so URL state is reflected)
   applyFilterAndSort();
 })();
+document.addEventListener("DOMContentLoaded", () => {
+  const compareBtn = document.getElementById("compareBtn");
+  const compareChecks = Array.from(document.querySelectorAll(".compare-input"));
+
+  if (!compareBtn || compareChecks.length === 0) return;
+
+  const updateCompareButton = () => {
+    const selectedCount = compareChecks.filter(c => c.checked).length;
+
+    // You asked: colorful when at least one selected
+    const enabled = selectedCount >= 1;
+
+    compareBtn.disabled = !enabled;
+    compareBtn.setAttribute("aria-disabled", String(!enabled));
+  };
+
+  compareChecks.forEach(c => c.addEventListener("change", updateCompareButton));
+  updateCompareButton();
+});

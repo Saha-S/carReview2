@@ -1,18 +1,18 @@
 /* Kood/Sisu-inspired dark + glassmorphism theme */
 
 :root {
-  --bg: #0b1220;            /* deep slate */
-  --bg2: #0a0f1a;           /* slightly darker */
-  --text: #e5e7eb;          /* light gray */
-  --muted: #a7b0c0;         /* muted text */
+  --bg: #0b1220;
+  --bg2: #0a0f1a;
+  --text: #e5e7eb;
+  --muted: #a7b0c0;
   --line: rgba(255,255,255,0.10);
 
   --glass: rgba(255,255,255,0.06);
   --glass2: rgba(255,255,255,0.10);
 
-  --accent: #a78bfa;        /* soft purple */
-  --accent2: #22d3ee;       /* cyan */
-  --accent3: #60a5fa;       /* blue */
+  --accent: #a78bfa;
+  --accent2: #22d3ee;
+  --accent3: #60a5fa;
 
   --shadow: 0 18px 50px rgba(0,0,0,0.45);
   --radius: 18px;
@@ -24,16 +24,13 @@
 
 * { box-sizing: border-box; }
 
-html, body {
-  height: 100%;
-}
+html, body { height: 100%; }
 
 body {
   margin: 0;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   color: var(--text);
 
-  /* layered background like Kood/Sisu */
   background:
     radial-gradient(900px 500px at 75% 20%, rgba(167,139,250,0.18), transparent 60%),
     radial-gradient(700px 450px at 20% 10%, rgba(34,211,238,0.12), transparent 60%),
@@ -68,7 +65,7 @@ header.header h1 {
   padding: 22px;
 }
 
-/* Error banner */
+/* Error banner (kept for template support) */
 .error {
   padding: 12px 14px;
   border-radius: 14px;
@@ -77,16 +74,6 @@ header.header h1 {
   background: rgba(239, 68, 68, 0.14);
   border: 1px solid rgba(239, 68, 68, 0.35);
   color: #fecaca;
-}
-
-/* Glass surface utility */
-.glass {
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 /* Filters bar */
@@ -176,7 +163,19 @@ button.primary {
 
 button.primary:hover {
   filter: brightness(1.02);
-  box-shadow: 0 0 0 1px rgba(167,139,250,0.22), 0 0 22px rgba(34,211,238,0.18), 0 0 40px rgba(167,139,250,0.18);
+  box-shadow: 0 0 0 1px rgba(167,139,250,0.22),
+              0 0 22px rgba(34,211,238,0.18),
+              0 0 40px rgba(167,139,250,0.18);
+}
+
+/* ✅ Disabled Compare button */
+button.primary:disabled,
+button.primary[aria-disabled="true"] {
+  background: rgba(255,255,255,0.12);
+  color: rgba(229,231,235,0.65);
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+  box-shadow: none !important;
 }
 
 /* Grid */
@@ -222,13 +221,15 @@ button.primary:hover {
 
 .thumb {
   width: 100%;
-  height: 175px;
+  height: 210px; /* consistent height */
   object-fit: cover;
   display: block;
+
   background: rgba(255,255,255,0.04);
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
+/* Card content */
 .card-body {
   position: relative;
   padding: 14px 14px 10px 14px;
@@ -258,7 +259,7 @@ button.primary:hover {
   padding: 0 14px 14px 14px;
 }
 
-/* Link button (glass + hover glow) */
+/* Link button */
 .link-btn {
   display: inline-block;
   text-decoration: none;
@@ -278,7 +279,73 @@ button.primary:hover {
   box-shadow: 0 0 0 1px rgba(167,139,250,0.20), 0 0 18px rgba(167,139,250,0.20);
 }
 
-/* Responsive tweaks */
+/* Compare checkbox badge (frosted glass) */
+.compare-check {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 6;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px 12px;
+  border-radius: 14px;
+
+  background: rgba(20, 25, 35, 0.28);
+  border: 1px solid rgba(255,255,255,0.18);
+
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+
+  font-weight: 800;
+  user-select: none;
+  cursor: pointer;
+
+  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+}
+
+.compare-input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.compare-text {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Selected card feedback */
+.card:has(.compare-input:checked) {
+  border-color: rgba(34,211,238,0.35);
+  box-shadow:
+    0 0 0 1px rgba(34,211,238,0.22),
+    0 0 22px rgba(34,211,238,0.16),
+    0 18px 50px rgba(0,0,0,0.45);
+}
+
+/* Compare bar */
+.compare-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+
+  margin: 16px 0;
+  padding: 14px 16px;
+
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: var(--radius);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Responsive */
 @media (max-width: 720px) {
   header.header h1 { font-size: 22px; }
   .page { padding: 16px; }

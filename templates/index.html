@@ -9,7 +9,7 @@
   <!-- Kood/Sisu theme CSS -->
   <link rel="stylesheet" href="/static/css/style.css">
 
-  <!-- Frontend JS (client-side filter/search/sort) -->
+  <!-- Frontend JS (client-side filter/search/sort + compare enable) -->
   <script defer src="/static/js/app.js"></script>
 </head>
 
@@ -23,7 +23,7 @@
     <p class="error">{{.Error}}</p>
     {{end}}
 
-    <!-- IDs are required for JS -->
+    <!-- Filters -->
     <form id="filter-form" method="GET" class="filters" action="/">
       <div class="field">
         <label for="manufacturer">Manufacturer</label>
@@ -67,24 +67,48 @@
       </div>
     </form>
 
-    <!-- Container ID required for JS sorting -->
+    <!-- Compare + Cards -->
     <form method="GET" action="/compare">
+
+      <!-- 🔼 Compare bar moved UP -->
+      <div class="compare-bar">
+        <button
+          id="compareBtn"
+          class="primary"
+          type="submit"
+          disabled
+          aria-disabled="true">
+          Compare
+        </button>
+        <span>(Select at least two cars to compare)</span>
+      </div>
+
       <section id="cards" class="grid">
         {{range .Models}}
-        <article class="card" data-card data-name="{{.Name}}" data-year="{{.Year}}"
-          data-manufacturer-id="{{.Manufacturer.ID}}" data-category-id="{{.Category.ID}}">
+        <article class="card"
+          data-card
+          data-name="{{.Name}}"
+          data-year="{{.Year}}"
+          data-manufacturer-id="{{.Manufacturer.ID}}"
+          data-category-id="{{.Category.ID}}">
 
           <!-- Compare checkbox -->
           <label class="compare-check">
-            <input type="checkbox" name="ids" value="{{.ID}}" />
-            Select
+            <input
+              class="compare-input"
+              type="checkbox"
+              name="ids"
+              value="{{.ID}}" />
+            <span class="compare-text">Select</span>
           </label>
 
-          <img class="thumb" src="http://localhost:3000/api/images/{{.Image}}" alt="{{.Name}}" />
+          <img
+            class="thumb"
+            src="http://localhost:3000/api/images/{{.Image}}"
+            alt="{{.Name}}" />
 
           <div class="card-body">
             <h3 class="card-title">{{.Name}}</h3>
-
             <p class="meta"><strong>Year:</strong> {{.Year}}</p>
             <p class="meta"><strong>Manufacturer:</strong> {{.Manufacturer.Name}}</p>
             <p class="meta"><strong>Category:</strong> {{.Category.Name}}</p>
@@ -96,11 +120,6 @@
         </article>
         {{end}}
       </section>
-
-      <div class="compare-bar">
-        <button class="primary" type="submit">Compare</button>
-        <span>(Select at least two cars to compare)</span>
-      </div>
 
     </form>
   </main>
