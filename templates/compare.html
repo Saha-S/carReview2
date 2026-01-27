@@ -1,88 +1,56 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Compare Cars</title>
-  <style>
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
 
-    th,
-    td {
-      border: 1px solid #ccc;
-      padding: 10px;
-      text-align: center;
-    }
-
-    th {
-      background: #f0f0f0;
-    }
-  </style>
+  <!-- Reuse the same theme -->
+  <link rel="stylesheet" href="/static/css/style.css">
 </head>
 
 <body>
+  <header class="header">
+    <h1>Car Comparison</h1>
+  </header>
 
-  <h1>Car Comparison</h1>
+  <main class="page">
 
-  <table>
-    <tr>
-      <th>Field</th>
+    {{if not .}}
+    <p class="error">No cars selected for comparison.</p>
+    {{end}}
+
+    <section class="grid">
       {{range .}}
-      <th>{{.Name}}</th>
+      <article class="card">
+
+        <img class="thumb" src="http://localhost:3000/api/images/{{.Image}}" alt="{{.Name}}" />
+
+        <div class="card-body">
+          <h3 class="card-title">{{.Name}}</h3>
+
+          <p class="meta"><strong>Year:</strong> {{.Year}}</p>
+          <p class="meta"><strong>Manufacturer:</strong> {{.Manufacturer.Name}}</p>
+          <p class="meta"><strong>Category:</strong> {{.Category.Name}}</p>
+
+          <div style="height:1px; background: rgba(255,255,255,0.10); margin: 12px 0;"></div>
+
+          <p class="meta"><strong>Engine:</strong> {{.Specifications.Engine}}</p>
+          <p class="meta"><strong>Horsepower:</strong> {{.Specifications.Horsepower}}</p>
+          <p class="meta"><strong>Transmission:</strong> {{.Specifications.Transmission}}</p>
+          <p class="meta"><strong>Drivetrain:</strong> {{.Specifications.Drivetrain}}</p>
+        </div>
+
+      </article>
       {{end}}
-    </tr>
+    </section>
 
-    <tr>
-      <td>Image</td>
-      {{range .}}
-      <td>
-        <img src="http://localhost:3000/api/images/{{.Image}}" width="150" />
-      </td>
-      {{end}}
-    </tr>
+    <div class="compare-bar" style="margin-top: 16px;">
+      <a class="link-btn" href="/">← Back to list</a>
+    </div>
 
-    <tr>
-      <td>Year</td>
-      {{range .}}<td>{{.Year}}</td>{{end}}
-    </tr>
-
-    <tr>
-      <td>Manufacturer</td>
-      {{range .}}<td>{{.Manufacturer.Name}}</td>{{end}}
-    </tr>
-
-    <tr>
-      <td>Category</td>
-      {{range .}}<td>{{.Category.Name}}</td>{{end}}
-    </tr>
-
-    <tr>
-      <td>Engine</td>
-      {{range .}}<td>{{.Specifications.Engine}}</td>{{end}}
-    </tr>
-
-    <tr>
-      <td>Horsepower</td>
-      {{range .}}<td>{{.Specifications.Horsepower}}</td>{{end}}
-    </tr>
-
-    <tr>
-      <td>Transmission</td>
-      {{range .}}<td>{{.Specifications.Transmission}}</td>{{end}}
-    </tr>
-
-    <tr>
-      <td>Drivetrain</td>
-      {{range .}}<td>{{.Specifications.Drivetrain}}</td>{{end}}
-    </tr>
-  </table>
-
-  <br />
-  <a href="/">← Back to list</a>
-
+  </main>
 </body>
 
 </html>
