@@ -1,14 +1,10 @@
 # Car Viewer
 
----
-
 This is a sample Go web application built using only the Go standard library(`net/http` and `html/template`).
 
 The project acts as a viewer layer that consumes data from a local REST API service and renders HTML pages on the server side.
 
 ## 📁 Project Structure
-
----
 
 ├── api/ 
 ├── static/
@@ -25,11 +21,7 @@ The project acts as a viewer layer that consumes data from a local REST API serv
 
 ## 🚀 Features
 
----
-
 ### ✅ Home Page 
-
----
 
 - Displays a list of cars as cards
 - Supports filtering by:
@@ -41,8 +33,6 @@ The project acts as a viewer layer that consumes data from a local REST API serv
 
 ### ✅ Car Detail Page 
 
----
-
 - Shows detailed information for a single car
 - Includes:
   - Year
@@ -53,8 +43,6 @@ The project acts as a viewer layer that consumes data from a local REST API serv
 
 ### ✅ Compare Page 
 
----
-
 - Allows comparison of **two or more cars**
 - Displays cars side by side in a table
 - Each column represents a car
@@ -62,15 +50,11 @@ The project acts as a viewer layer that consumes data from a local REST API serv
 
 ### ✅ Error Handling 
 
----
-
 - When an internal error occurs (e.g. API failure)
 - A custom `500.html` page is rendered
 - Improves user experience compared to plain text errors
 
 ## ▶️ How to Run
-
----
 
 ### 1. Clone the repository
 
